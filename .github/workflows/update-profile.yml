@@ -1,0 +1,47 @@
+name: Update Profile Assets
+
+on:
+  schedule:
+    - cron: "0 0 * * *" # 每天北京时间 08:00 自动更新
+  workflow_dispatch:     # 允许在 Actions 页面手动触发
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 1. 生成统计卡片到 profile-summary-card-output/tokyonight/
+      - name: Generate Profile Summary Cards
+        uses: vn7n24fzkq/github-profile-summary-cards@release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          USERNAME: ${{ github.repository_owner }}
+          THEME: tokyonight
+
+      # 同步上一步自动提交的 commit
+      - name: Sync repository
+        run: git pull --rebase
+
+      # 2. 生成贪吃蛇 SVG 到 assets/
+      - name: Generate Contribution Snake
+        uses: Platane/snk@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            assets/github-snake.svg
+            assets/github-snake-dark.svg?palette=github-dark
+
+      # 3. 把贪吃蛇提交回仓库
+      - name: Commit and push snake SVG
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/
+          git diff --staged --quiet || git commit -m "chore: update contribution snake"
+          git push
