@@ -1,4 +1,4 @@
-## `$_ htop --github`
+## ⚡ Whoami
 
 <div align="center">
   <img width="98%" src="./profile-summary-card-output/tokyonight/0-profile-details.svg" alt="profile details" />
@@ -19,7 +19,7 @@
 
 <br/>
 
-## `$_ ./commit-snake --daemon`
+## 🐍 Commit Daemon
 
 <div align="center">
   <picture>
