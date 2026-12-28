@@ -21,7 +21,7 @@ profile:
   user: dodolamen
   role: Backend & AI Developer
   environment: Linux • Docker • VS Code / Vim
-  ping: kaisong_xiao@163.com
+  ping: xks123@mails.guet.edu.cn
 
 runtime:
   building: Personal open-source tools & side projects
